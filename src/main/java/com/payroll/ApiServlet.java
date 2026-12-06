@@ -207,7 +207,10 @@ public class ApiServlet extends HttpServlet {
     // Servlet 6.0 lacks automatic PATCH dispatch.
     @Override protected void service(HttpServletRequest q,HttpServletResponse r)
             throws jakarta.servlet.ServletException, IOException {
-        if ("PATCH".equals(q.getMethod()) && "/payroll".equals(path(q))) {
+        String requestPath = path(q);
+        if ("PATCH".equals(q.getMethod()) &&
+                ("/payroll".equals(requestPath) ||
+                 requestPath.matches("/employees/\\d+/status"))) {
             handlePayrollPatch(q,r);
             return;
         }
