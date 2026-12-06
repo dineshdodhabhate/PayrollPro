@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#13284f">
+  <meta name="description" content="PayrollPro — responsive employee and payroll management">
+  <title>PayrollPro · Employee & Payroll Management</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-intro"><img src="assets/logo.svg" alt="PayrollPro logo"><span>Payroll<strong>Pro</strong></span></div>
+  <div class="auth-card">
+    <div class="auth-icon">🔐</div>
+    <p class="eyebrow">WELCOME TO PAYROLLPRO</p>
+    <h1 id="auth-heading">Sign in</h1>
+    <p id="auth-description">Sign in to access employee and payroll records.</p>
+    <form id="auth-form" class="stacked-form">
+      <label>Username<input id="auth-user" name="username" autocomplete="username" required minlength="4" maxlength="80"></label>
+      <label>Password<input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128"></label>
+      <button class="primary" id="auth-submit" type="submit">Sign in</button>
+    </form>
+    <p class="hint" id="auth-hint">The first launch lets you create an administrator account.</p>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <div id="mobile-shade" class="mobile-shade" hidden></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><img src="assets/logo.svg" alt="PayrollPro"><span>Payroll<b>Pro</b></span></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-view="dashboard" aria-current="page"><span aria-hidden="true">▦</span> Dashboard</button>
+      <button class="nav" data-view="employees"><span aria-hidden="true">♙</span> Employees</button>
+      <button class="nav" data-view="payroll"><span aria-hidden="true">▤</span> Payroll</button>
+      <button class="nav" data-view="reports"><span aria-hidden="true">◫</span> Reports</button>
+    </nav>
+    <div class="side-foot">CORE JAVA · JDBC · MYSQL<br><small>Responsive portfolio application</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-leading"><button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button><div><div class="eyebrow">PAYROLLPRO / <span id="crumb">OVERVIEW</span></div><h1 id="page-title">Dashboard</h1></div></div>
+      <div class="topbar-actions"><span class="user-chip" id="username-chip">Admin</span><button class="outline" id="logout-button">Log out</button></div>
+    </header>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <main id="main-content">
+      <section id="dashboard" class="view" aria-label="Dashboard">
+        <div class="hero"><div><p class="eyebrow">SMART WORKFORCE MANAGEMENT</p><h2>People first.<br>Payroll made simple.</h2><p>Manage employees, calculate pay and generate clear payroll statements from one dashboard.</p><button class="primary" data-go="payroll">Generate payroll <span aria-hidden="true">→</span></button></div><img src="assets/team.svg" alt="Team illustration"></div>
+        <div class="stats"><article><span>Active employees</span><strong id="stat-employees">—</strong><small>Currently active</small></article><article><span>Monthly payroll</span><strong id="stat-total">—</strong><small>Current month, all statuses</small></article><article><span>Paid records</span><strong id="stat-paid">—</strong><small>This month</small></article><article><span>Pending records</span><strong id="stat-pending">—</strong><small>This month</small></article></div>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">QUICK START</p><h3>Manage your payroll workflow</h3></div></div><p>Add employees, record monthly attendance totals and create payslips.</p><div class="actions"><button class="outline" data-go="employees">Manage employees</button><button class="outline" data-go="reports">View reports</button></div></div>
+      </section>
+      <section id="employees" class="view hidden" aria-label="Employees">
+        <div class="section-head"><div><h2>Employee directory</h2><p>Create, edit and deactivate employee records.</p></div></div>
+        <div class="panel"><div class="panel-heading"><h3 id="employee-form-title">Add employee</h3><button class="text-button hidden" type="button" id="cancel-edit">Cancel edit</button></div>
+          <form id="employee-form" class="form-grid">
+            <input type="hidden" name="id"><label>Full name<input name="full_name" required maxlength="120" placeholder="e.g. Ananya Rao" autocomplete="name"></label>
+            <label>Email<input type="email" name="email" maxlength="180" required placeholder="name@company.com"></label>
+            <label>Department<input name="department" maxlength="80" required placeholder="Engineering"></label>
+            <label>Designation<input name="designation" maxlength="100" required placeholder="Software Engineer"></label>
+            <label>Monthly base salary (₹)<input type="number" name="base_salary" min="0" max="9999999999.99" step="0.01" required></label>
+            <label>Joining date<input name="joining_date" type="date" required></label>
+            <button class="primary" id="employee-save" type="submit">Save employee</button>
+          </form>
+        </div>
+        <div class="panel"><div class="panel-heading"><h3>Team members</h3><input id="employee-search" class="search" type="search" placeholder="Search name, department…" aria-label="Search employees"></div>
+          <div class="table-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Designation</th><th>Base salary</th><th>Status</th><th>Actions</th></tr></thead><tbody id="employee-rows"></tbody></table></div>
+        </div>
+      </section>
+      <section id="payroll" class="view hidden" aria-label="Payroll">
+        <div class="section-head"><div><h2>Payroll processing</h2><p>Record attendance totals, calculate salary and track payments.</p></div></div>
+        <div class="panel"><h3>Generate monthly payroll</h3><form class="form-grid" id="payroll-form">
+          <label>Employee<select id="employee-select" name="employee_id" required><option value="">Select employee</option></select></label>
+          <label>Pay month<input name="pay_month" type="month" required></label>
+          <label>Working days<input name="working_days" type="number" min="1" max="31" value="22" required></label>
+          <label>Present days<input name="present_days" type="number" min="0" max="31" value="22" required></label>
+          <label>Allowances (₹)<input name="allowance" type="number" min="0" step="0.01" value="0" required></label>
+          <label>Deductions (₹)<input name="deduction" type="number" min="0" step="0.01" value="0" required></label>
+          <button class="primary" type="submit">Calculate & save payroll</button>
+        </form><p class="hint">Earned base = base salary × present days ÷ working days. Gross = earned base + allowances. Net = gross − deductions. Deductions are manual; Indian statutory payroll rules are not automated.</p></div>
+        <div class="panel"><div class="panel-heading"><h3>Payroll history</h3><button id="export-payroll" class="outline">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Month</th><th>Gross</th><th>Net</th><th>Status</th><th>Actions</th></tr></thead><tbody id="payroll-rows"></tbody></table></div></div>
+      </section>
+      <section id="reports" class="view hidden" aria-label="Reports"><div class="section-head"><div><h2>Payroll reports</h2><p>Review your payroll totals and export records.</p></div></div><div class="stats stats-three"><article><span>Payroll records</span><strong id="report-records">—</strong></article><article><span>Total net pay</span><strong id="report-total">—</strong></article><article><span>Paid records</span><strong id="report-paid">—</strong></article></div><div class="panel"><h3>Payroll by month</h3><div id="month-chart" class="month-chart"></div><button id="report-export" class="primary">Export payroll CSV</button><p class="hint">Exports are for authorised administrative use; protect downloaded salary data.</p></div></section>
+    </main>
+  </div>
+</div>
+<dialog id="slip-dialog" aria-labelledby="slip-title"><div class="slip-top"><h2 id="slip-title">Salary payslip</h2><button class="icon-button no-print" id="close-slip" aria-label="Close payslip">✕</button></div><div id="slip-content"></div><div class="slip-actions no-print"><button class="outline" id="print-slip">Print / Save PDF</button><button class="primary" id="done-slip">Done</button></div></dialog>
+</body>
+</html>
