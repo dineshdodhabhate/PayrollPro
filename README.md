@@ -115,3 +115,11 @@ All business API routes require an authenticated session. Mutating business rout
 ## Resume-ready summary (only after you run/test it)
 
 > Built a responsive Payroll Management System using Java 17, Servlets, JDBC, MySQL, HTML, CSS and JavaScript. Implemented authenticated admin workflows, employee CRUD-style management, attendance-based salary processing using BigDecimal, payslip printing and payroll report exports, with layouts designed for desktop and mobile browsers.
+
+
+## Project materials
+
+- [Project documentation (PDF)](docs/PayrollPro-Project-Documentation.pdf)
+- [Interview presentation (PowerPoint with speaker notes)](docs/PayrollPro-Interview-Presentation.pptx)
+- [Application screenshots](docs/screenshots) with fictional data
+
