@@ -73,11 +73,28 @@ public class ApiServlet extends HttpServlet {
         if(money.signum()<0 || money.scale()>2 || money.compareTo(new BigDecimal("9999999999.99"))>0)
             throw new IllegalArgumentException("Invalid " + field);
     }
+    // Keep the existing email format check without regex backtracking.
+    private static boolean validEmployeeEmail(String email) {
+        int length = email.length();
+        if (length > 180) return false;
+
+        int at = email.indexOf('@');
+        if (at <= 0 || email.indexOf('@', at + 1) >= 0) return false;
+
+        int dot = email.lastIndexOf('.', length - 2);
+        if (dot <= at + 1) return false;
+
+        for (int i = 0; i < length; i++) {
+            char ch = email.charAt(i);
+            if (ch == ' ' || (ch >= '\t' && ch <= '\r')) return false;
+        }
+        return true;
+    }
     private void employeeSave(Connection c, JsonObject o, Integer id) throws SQLException {
         String name=str(o,"full_name"), email=str(o,"email"), dept=str(o,"department"), title=str(o,"designation");
         BigDecimal salary=amount(o,"base_salary"); LocalDate joined=LocalDate.parse(str(o,"joining_date"));
         checkText(name,120,"name");checkText(dept,80,"department");checkText(title,100,"designation");
-        if(email.length()>180 || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"))throw new IllegalArgumentException("Invalid email address");
+        if (!validEmployeeEmail(email)) throw new IllegalArgumentException("Invalid email address");
         checkMoney(salary,"base salary");
         String sql=id==null ? "INSERT INTO employees(full_name,email,department,designation,base_salary,joining_date) VALUES(?,?,?,?,?,?)"
           : "UPDATE employees SET full_name=?,email=?,department=?,designation=?,base_salary=?,joining_date=? WHERE id=?";
